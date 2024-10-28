@@ -31,13 +31,14 @@ Apache Spark is at the heart of the Databricks platform and is the technology po
 ### Azure Databricks Architecture
 Azure Databricks operates out of a control plane and a compute plane.
 The control plane includes the backend services that Azure Databricks manages in your Azure Databricks account. The web application is in the control plane.
+
 The compute plane is where your data is processed. There are two types of compute planes depending on the compute that you are using.
 For serverless compute, the serverless compute resources run in a serverless compute plane in your Azure Databricks account.
 For classic Azure Databricks compute, the compute resources are in your Azure subscription in what is called the classic compute plane. This refers to the network in your Azure subscription and its resources.
+
 To learn more about classic compute and serverless compute, see [Types of compute](https://learn.microsoft.com/en-us/azure/databricks/compute/#types-of-compute).
 Each Azure Databricks workspace has an associated storage account known as the workspace storage account. The workspace storage account is in your Azure subscription.
-The following diagram describes the overall Azure Databricks architecture.
-Diagram: Databricks architecture
+
 
 ![](https://learn.microsoft.com/en-us/azure/databricks/_static/images/getting-started/architecture-azure.png)
 
