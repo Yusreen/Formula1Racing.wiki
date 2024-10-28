@@ -52,7 +52,7 @@ Replace:
 * <application-id> with the Application (client) ID for the Microsoft Entra ID application.
 * <directory-id> with the Directory (tenant) ID for the Microsoft Entra ID application.
 
-## Cluster Scoped configuration
+## 4.Cluster Scoped configuration
 In order to understand that, let's recap on what we've been doing so far. In all the previous lessons,
 as a user, we created the Databricks Notebooks and set the Spark configuration parameters with the
 secrets such as access keys, Sas token, etc., within the Notebook.
@@ -72,7 +72,7 @@ At the startup, so that every notebook connecting to the cluster has access to t
 This is what is referred to as Cluster Scoped Authentication.
 We can do that by specifying the Spark configuration parameters and the corresponding secret values in the Spark Config
 
-## AAD Credential Passthrough
+## 5. AAD Credential Passthrough
 ![image](https://github.com/user-attachments/assets/909f0604-475d-4390-b60c-baf6e9a94a36)
 
 
