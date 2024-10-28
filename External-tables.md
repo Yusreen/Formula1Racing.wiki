@@ -39,9 +39,21 @@ Example:
 sql
 Copy code
 DROP TABLE race_results_ext_sql;
-## 6. Recap: Managed vs. External Tables
+## 6. Managed vs. External Tables (summary)
 Managed Tables: Spark maintains both metadata and data. Dropping the table removes both.
 
 
 External Tables: Spark maintains only the metadata; the data remains in storage after dropping the table.
 This approach gives you flexibility to manage data externally while still leveraging Spark for analytics. By understanding these differences, you can better organize and maintain control over your data and its lifecycle in storage systems.
+
+## 7. Approach for the project
+
+Raw Layer:
+
+External Tables: Since the data in this layer comes from external sources (e.g., Ergast API via Azure Data Factory), it’s appropriate to use external tables. This setup gives you flexibility to independently manage the raw data without relying on Spark or Databricks to oversee data storage.
+
+Ingested and Presentation Layers:
+
+Managed Tables: Since Spark processes and manages data in these layers, managed tables make sense here. Spark will handle data storage and metadata, ensuring streamlined management and updates within Databricks, particularly useful for data transformations or aggregations.
+
+![image](https://github.com/user-attachments/assets/94900e80-b9d8-46c1-9db4-add89eaa9559)
