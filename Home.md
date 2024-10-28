@@ -17,6 +17,27 @@ It is:
 5. Unified engine which supports SQL, streaming, ML and graph processing.
 
 ### Apache Spark Architecture
+
+### Spark Core
+
+Takes care of scheduling tasks, memory management, fault recovery, communication with storage systems.
+
+Home to RDDS- collection of items distributed across various clusters
+
+Spark core provides the APIs to create and manipulate these RDD collections
+
+Earlier, it was up to the developer to optimize the code.
+
+### Spark SQL Engine (came later…)
+
+![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/c27dbb8e-76e3-44b7-ba25-f4fc625644f2/701c04a0-6fa6-472d-a976-b42ad0cba4cb/image.png)
+
+Spark comes with its standalone cluster manager. But you can use other like YARN, Apche Mesos and Kubernetes.
+
+It includes the Catalyst Optimizer, which takes care of converting a computational query to a highly efficient execution plan and the Tungsten Project, which is responsible for memory management and CPU efficiency.
+
+Also, Spark comes with its standalone resource manager, but you can choose other resource managers such as YARN, Apache Mesos and Kubernetes.
+Combining all of these, Spark provides the unified platform for doing streaming, batch, machine learning and graph processing workloads using a single execution engine and a standard set of APIs.
 ![image](https://github.com/user-attachments/assets/3af0ad42-8131-4354-b949-dec95fdcea4f)
 
 ## Databricks
