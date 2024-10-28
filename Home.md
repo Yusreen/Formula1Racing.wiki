@@ -61,5 +61,7 @@ Each Azure Databricks workspace has an associated storage account known as the w
 
 ![](https://learn.microsoft.com/en-us/azure/databricks/_static/images/getting-started/architecture-azure.png)
 
+### A simpler view
+<img width="1320" alt="image" src="https://github.com/user-attachments/assets/2df9c969-ca24-4afe-afa0-942597c61448">
 
 
