@@ -30,8 +30,6 @@ Earlier, it was up to the developer to optimize the code.
 
 ### Spark SQL Engine (came later…)
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/c27dbb8e-76e3-44b7-ba25-f4fc625644f2/701c04a0-6fa6-472d-a976-b42ad0cba4cb/image.png)
-
 Spark comes with its standalone cluster manager. But you can use other like YARN, Apche Mesos and Kubernetes.
 
 It includes the Catalyst Optimizer, which takes care of converting a computational query to a highly efficient execution plan and the Tungsten Project, which is responsible for memory management and CPU efficiency.
