@@ -59,3 +59,41 @@ The fields were merged as follows
 ### qualifying schema
 <img width="791" alt="Screenshot 2024-10-28 at 1 25 57 PM" src="https://github.com/user-attachments/assets/6fc3f37b-f80a-4a6a-92af-49b2a932effa">
 
+## Writing the data
+[TO edit]
+## Summary
+### Read multiple files format
+1. Read single line csv files
+<img width="778" alt="image" src="https://github.com/user-attachments/assets/d36e0906-c0c7-4ff0-abf3-5affb73305a5">
+
+2. Read single line json files
+![image](https://github.com/user-attachments/assets/92bc0543-078f-40ce-85a0-13d22b33e578)
+
+3. Read single line Nested json file
+<img width="809" alt="Screenshot 2024-10-28 at 1 33 47 PM" src="https://github.com/user-attachments/assets/1ed9fba7-b719-4116-96ff-d25ad8db4dcb">
+
+4. Read multi line json
+![image](https://github.com/user-attachments/assets/8af911e7-a1ed-4dc9-bbeb-b2228b95a643)
+
+5. Split csv files
+![image](https://github.com/user-attachments/assets/f56ab31e-4280-44ca-953e-c696975c202e)
+
+6. Split json files
+![image](https://github.com/user-attachments/assets/63c274bc-c9b4-4a4d-ab0f-2531e69b26c4)
+
+
+### New column added to all files
+The column Ingestion_date was added to all the files using withColumn and current_timestamp()
+
+### Renamed columns
+The columns were renamed using withColumnRenamed()
+
+### Transformed columns
+1. The file races.csv contains the following transformation, using col, lit and concat methods:
+![image](https://github.com/user-attachments/assets/ce77202d-e75b-44a1-8acb-28bf17b77a35)
+
+2. The file drivers.csv contains the following transformation:
+![image](https://github.com/user-attachments/assets/ca6456ef-9d66-459f-82b8-754b6b8120f7)
+
+
+
