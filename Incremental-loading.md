@@ -159,3 +159,51 @@ Adjust the column order to place raceId as the last column, which is necessary f
 Setting Partition Overwrite Mode to Dynamic:
 
 By configuring Spark to use dynamic partition overwrite mode, only the affected partitions are updated rather than the entire table. The default mode (static) would overwrite all data, which isn’t desirable here.
+
+
+## Summary
+Method 1: Append Mode with Overwrite
+
+Description:
+
+This approach uses the append mode to add new data without modifying the existing data.
+When overwrite mode is used, it overwrites the entire table if not partitioned carefully.
+
+Steps:
+1.	Check if the table exists.
+
+2.	If not, create it using overwrite mode.
+
+3.	For subsequent loads, use append mode to add new data without affecting existing records.
+
+Advantages:
+* Simple to Implement: This method is straightforward, especially when you don’t need to manage partitions manually.
+* Safe from Data Loss (for Append): append mode ensures that existing data is not overwritten, making it less risky for adding new data.
+ Disadvantages:
+* Inefficient for Partitioned Data: append mode adds data to the entire table, so if you need to handle partitioned updates (e.g., updating specific partitions), it doesn’t offer direct support.
+* Potential for Duplicates: If not managed carefully, using append may lead to duplicate data when reprocessing or handling updates.
+* Lacks Partition Control: It doesn’t allow updating only specific partitions, which can be inefficient with larger datasets.
+
+
+Method 2: InsertInto with Dynamic Partition Overwrite
+
+Description:
+
+This approach uses insertInto with Spark’s dynamic partition overwrite mode.
+By setting spark.sql.sources.partitionOverwriteMode to dynamic, Spark only updates the affected partitions, avoiding a full overwrite of the table.
+Steps:
+1.	Check if the table exists.
+
+2.	If not, create it with overwrite mode, ordering the DataFrame to place the partition column last.
+
+3.	For subsequent runs, use insertInto mode, updating only the relevant partitions.
+
+Advantages:
+* 	Efficient for Partitioned Data: Only the updated partitions are modified, which is much faster for large tables with partitioned data.
+* 	Optimized for Incremental Updates: Dynamic partition overwrite ensures that only the new data is written, preventing unnecessary overwrites.
+* 	Lower Risk of Duplicate Data: Since only specific partitions are overwritten, there’s less chance of duplicate data compared to append.
+
+Disadvantages:
+
+* Complex Setup: Requires more steps to set up, such as configuring the partition column order and setting Spark configurations.
+* Partition Column Limitations: The partition column must be the last column in the DataFrame, which can require additional column management.
