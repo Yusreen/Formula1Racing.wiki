@@ -3,26 +3,29 @@ Delta Lake allows you to update records in a table, which is a significant impro
 ### Update using SQL
 To update the points column in the results_managed table based on the position of drivers, we can use the following SQL statement:
 
-`UPDATE results_managed`
-`SET points = 11 - position`
-`WHERE position <= 10;`
+```sql
+UPDATE results_managed
+SET points = 11 - position
+WHERE position <= 10;
+```
 
 This statement sets the points for the top 10 drivers based on their position, where the first position gets 10 points, the second gets 9 points, and so on.
+
 ### Update using Python
 You can also perform updates using the Delta Table API in Python. Here's how to do it:
 
 Import the Delta Table:
+``` {python}
+from delta.tables import DeltaTable
+#Specify the Delta table path and execute the update:
 
- `from delta.tables import DeltaTable`
- `Specify the Delta table path and execute the update:`
+delta_table = DeltaTable.forPath(spark, "/mnt/Formula1dl/demo/results_managed")
 
-`delta_table = DeltaTable.forPath(spark, "/mnt/Formula1dl/demo/results_managed")`
-
-`delta_table.update(`
-     `condition = "position <= 10",`
-    `set = {"points": "21 - position"}`
- `)`
-
+delta_table.update(
+     condition = "position <= 10",
+    set = {"points": "21 - position"}
+ )
+```
 
 ## Step 2: Verifying the Update
 
